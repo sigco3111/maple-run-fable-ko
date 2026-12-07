@@ -1,3 +1,27 @@
+# 메이플 런 (MAPLE RUN) 한글판
+
+![타이틀 화면](docs/title.jpg)
+
+[nanha0130/maple-run-fable](https://github.com/nanha0130/maple-run-fable)의 비공식 한글화입니다. 화면 문구, 안내, 오류 메시지, 러너 만들기 패널을 한국어로 옮겼습니다. 일본풍 간판과 한자 장식은 게임 분위기를 위해 원문 그대로 두었습니다.
+
+**플레이:** https://sigco3111.github.io/maple-run-fable-ko/ (데스크톱 Chrome/Edge, Safari 26 이상, WebGPU 필요)
+
+## 한글화 내용
+- 타이틀, 러너 선택 카드, 조작 안내, HUD, 일시정지, 게임 오버 화면
+- 파워업 이름과 알림, 역장 경고, 부스트 알림
+- "나만의 러너" 패널(사진 업로드, API 키, 진행 상태, 오류 메시지)
+- 한글 폰트(Noto Sans KR / Noto Serif KR) 추가, 숫자 표기는 ko-KR
+
+## 실행
+```
+npm install
+npm run dev
+npm run build
+```
+
+---
+(아래는 원본 README입니다)
+
 # MAPLE RUN
 
 **Play it: https://maple-run-fable.vercel.app** (desktop Chrome or Edge, Safari 26+)
@@ -72,3 +96,6 @@ and never ship one in the front end. `?mockapi` fakes the API so you can work on
 ## License
 
 Code: MIT ([LICENSE](LICENSE)). Characters, portraits and motion clips: see [ASSETS.md](ASSETS.md).
+
+## 한글판 크레딧
+원작: nanha0130/maple-run-fable (MIT). 캐릭터, 초상화, 모션 클립은 원작의 ASSETS.md 조건을 따르며 MIT가 아닙니다. 한글판은 번역을 위해 그대로 포함했을 뿐 이 프로젝트 밖에서 재사용하지 마세요.
