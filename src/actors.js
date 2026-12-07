@@ -4,9 +4,9 @@ import { Character, Animation } from '@viggle/splat-engine';
 import { solidCharacter } from './splat-opacity.js';
 
 export const ROSTER = [
-  { id: 'beat', name: 'BEAT', jp: 'ビート', tag: 'Streetwear sprinter', portrait: './portraits/beat.jpg' },
-  { id: 'wukong', name: 'WUKONG', jp: '悟空', tag: 'Monkey King', portrait: './portraits/wukong.jpg' },
-  { id: 'muse', name: 'MUSE', jp: 'ミューズ', tag: 'Tomboy on the run', portrait: './portraits/muse.jpg' },
+  { id: 'beat', name: 'BEAT', jp: 'ビート', tag: '스트리트웨어 스프린터', portrait: './portraits/beat.jpg' },
+  { id: 'wukong', name: 'WUKONG', jp: '悟空', tag: '손오공', portrait: './portraits/wukong.jpg' },
+  { id: 'muse', name: 'MUSE', jp: 'ミューズ', tag: '달리는 말괄량이', portrait: './portraits/muse.jpg' },
 ];
 
 // Motion set and timings follow the original maple-run: library clips for idle / roll / landings, PINOC

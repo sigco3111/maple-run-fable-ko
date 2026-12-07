@@ -1,7 +1,7 @@
 :root{
   --ink:#1d1512; --paper:#fbf3e4; --paper2:#f1e4cc; --vermilion:#d6402a; --crimson:#a3211a; --gold:#f4b93a; --amber:#f08a24;
-  --serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
-  --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --serif:"Shippori Mincho B1","Noto Serif KR","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:"Zen Kaku Gothic New","Noto Sans KR","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box}

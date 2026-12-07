@@ -50,7 +50,7 @@ resetRunner();
 
 // ------------------------------------------------------------------ boot
 try {
-  ui.boot('Laying the track…');
+  ui.boot('선로를 까는 중…');
   performance.mark('b0');
   stage = await createStage(canvas, { backend: q.get('backend') || undefined, nopost: q.has('nopost'), lowfx: mobile || q.has('lowfx'), dpr: +q.get('dpr') || 1.5 });
   performance.mark('b1');
@@ -62,7 +62,7 @@ try {
   heroShadow = blobShadow(stage); chaserShadow = blobShadow(stage);
   stage.update(0, 99);
   performance.mark('b3');
-  ui.boot('Waking the runners…');
+  ui.boot('러너들을 깨우는 중…');
   cast = new Cast(stage.scene);
   await cast.loadCoreClips();
   cast.loadMoveClips().catch(() => {}); // next in line, ahead of the crash reactions
@@ -107,8 +107,8 @@ try {
 } catch (e) {
   console.error(e);
   ui.bootError(navigator.gpu || q.get('backend') === 'webgl'
-    ? 'Something went wrong while loading. ' + (e.message || e)
-    : 'This browser has no WebGPU. Try desktop Chrome or Edge, or Safari 26+.');
+    ? '불러오는 중 문제가 발생했습니다. ' + (e.message || e)
+    : '이 브라우저는 WebGPU를 지원하지 않습니다. 데스크톱 Chrome 또는 Edge, Safari 26 이상에서 열어 주세요.');
 }
 
 // ------------------------------------------------------------------ flow
@@ -183,7 +183,7 @@ async function start() {
   snd.start(); snd.whistle(); snd.startMusic();
   ui.run();
   ui.score(0, 0, 1);
-  ui.hint(ui.touch ? 'Swipe ← → to switch track · ↑ jump · ↓ roll' : '<kbd>←</kbd><kbd>→</kbd> switch track · <kbd>↑</kbd> jump · <kbd>↓</kbd> roll', 5);
+  ui.hint(ui.touch ? '← → 스와이프: 선로 이동 · ↑ 점프 · ↓ 구르기' : '<kbd>←</kbd><kbd>→</kbd> 선로 이동 · <kbd>↑</kbd> 점프 · <kbd>↓</kbd> 구르기', 5);
 }
 
 function togglePause() {
@@ -263,11 +263,11 @@ function stumble(dir) {
   setTimeout(() => hero.ch.stopLayer('hit', 0.25), 450);
   if (R.chase > 0) {
     if (!R.shield) return crash('caught');
-    R.shield = false; R.inv = 1.2; snd.shield(); ui.toast('お守り', 'Charm spent');
+    R.shield = false; R.inv = 1.2; snd.shield(); ui.toast('お守り', '부적 소모');
   }
   R.chase = 7; C.target = 2.3; C.mode = 'chase';
   snd.whistle();
-  ui.toast('気をつけて！', 'The station master is closing in');
+  ui.toast('気をつけて！', '역장이 바짝 따라온다');
 }
 
 function hit(kind, o) {
@@ -277,7 +277,7 @@ function hit(kind, o) {
     if (o && o.ent) { o.gone = true; o.ent.enabled = false; }
     if (kind === 'train') R.ghost = true;
     fx.burst(R.x, R.y + 1, -1, 22, { speed: 6 });
-    snd.shield(); ui.toast('お守り', 'Charm spent');
+    snd.shield(); ui.toast('お守り', '부적 소모');
     return false;
   }
   crash(kind);
@@ -311,10 +311,10 @@ function grant(kind) {
     R.hover = 7; R.roll = 0; R.grounded = false; R.vy = 0;
     course.airLeaves(R.s + 16, R.s + R.speed * 1.25 * 7 - 12);
     hero.lockY = true; hero.play(CLIP.hover.name, { fade: 0.3 });
-    ui.toast('風', 'Wind ride');
-  } else if (kind === 'magnet') { R.magnet = 10; ui.toast('寄', 'Leaf magnet'); }
-  else if (kind === 'x2') { R.x2 = 12; ui.toast('倍', 'Double score'); }
-  else if (kind === 'shield') { R.shield = true; ui.toast('守', 'Lucky charm'); }
+    ui.toast('風', '바람 타기');
+  } else if (kind === 'magnet') { R.magnet = 10; ui.toast('寄', '단풍 자석'); }
+  else if (kind === 'x2') { R.x2 = 12; ui.toast('倍', '점수 2배'); }
+  else if (kind === 'shield') { R.shield = true; ui.toast('守', '행운의 부적'); }
 }
 
 // ------------------------------------------------------------------ simulation
@@ -328,7 +328,7 @@ function simulate(dt) {
   R.s += R.speed * dt;
   const before = R.mult;
   R.mult = (1 + Math.floor(R.s / 1000)) * (R.x2 > 0 ? 2 : 1);
-  if (1 + Math.floor(R.s / 1000) > 1 + Math.floor(prev / 1000)) { ui.toast('×' + (1 + Math.floor(R.s / 1000)), 'Speed up'); snd.power(); }
+  if (1 + Math.floor(R.s / 1000) > 1 + Math.floor(prev / 1000)) { ui.toast('×' + (1 + Math.floor(R.s / 1000)), '속도 증가'); snd.power(); }
   void before;
   R.score += (R.s - prev) * R.mult;
 

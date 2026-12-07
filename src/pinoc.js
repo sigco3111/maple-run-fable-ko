@@ -27,13 +27,13 @@ async function call(key, path, init = {}) {
   if (MOCK) return mock(path, init);
   let res;
   try { res = await fetch(API + path, { ...init, headers: { Authorization: `Bearer ${key}` } }); }
-  catch { throw new ApiError(0, 'NETWORK', 'Could not reach the Viggle API. Check your connection and try again.'); }
+  catch { throw new ApiError(0, 'NETWORK', 'Viggle API에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.'); }
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     const e = body.error || {};
-    throw new ApiError(res.status, e.code || '', res.status === 401 ? 'That API key was not accepted.'
-      : res.status === 402 ? `Not enough credits. One runner costs ${COST}.`
-        : e.message || `The Viggle API answered ${res.status}.`);
+    throw new ApiError(res.status, e.code || '', res.status === 401 ? '이 API 키는 사용할 수 없습니다.'
+      : res.status === 402 ? `크레딧이 부족합니다. 러너 한 명에 ${COST} 크레딧이 필요합니다.`
+        : e.message || `Viggle API가 ${res.status} 오류를 반환했습니다.`);
   }
   return body;
 }
@@ -56,19 +56,19 @@ export async function finish(key, id, onProgress = () => {}) {
     const st = c.vsplat?.status || c.status;
     if (c.status === 'failed' || st === 'failed') {
       localStorage.removeItem(PENDING);
-      throw new ApiError(200, 'FAILED', c.vsplat?.error?.message || c.error?.message || 'The character could not be made from this photo. Try a clear, full-body picture.');
+      throw new ApiError(200, 'FAILED', c.vsplat?.error?.message || c.error?.message || '이 사진으로는 캐릭터를 만들 수 없습니다. 선명한 전신 사진을 사용해 보세요.');
     }
     if (c.status === 'ready' && (!c.vsplat || c.vsplat.status === 'ready')) break;
     onProgress({ stage: 'making', progress: c.progress || 0, secs: (Date.now() - t0) / 1000 });
-    if (Date.now() - t0 > 15 * 60e3) throw new ApiError(0, 'TIMEOUT', 'Still working after 15 minutes. Reopen this panel later to pick it up; you will not be charged again.');
+    if (Date.now() - t0 > 15 * 60e3) throw new ApiError(0, 'TIMEOUT', '15분이 지나도 아직 작업 중입니다. 나중에 이 창을 다시 열어 받아오세요. 추가 비용은 없습니다.');
     await sleep(MOCK ? 700 : 3000);
   }
   onProgress({ stage: 'download', progress: 100 });
   const ex = await call(key, `/characters/${id}/export?download_type=vsplat`);
-  if (!ex.vsplat_url) throw new ApiError(200, 'NO_FILE', 'The character is ready but its file is not available yet. Try again in a moment.');
+  if (!ex.vsplat_url) throw new ApiError(200, 'NO_FILE', '캐릭터는 완성됐지만 파일을 아직 받을 수 없습니다. 잠시 후 다시 시도해 주세요.');
   let blob;
   try { const r = await fetch(ex.vsplat_url); if (!r.ok) throw 0; blob = await r.blob(); }
-  catch { throw new ApiError(0, 'DOWNLOAD', 'The character is ready but the download failed. Try again; you will not be charged again.'); }
+  catch { throw new ApiError(0, 'DOWNLOAD', '캐릭터는 완성됐지만 다운로드에 실패했습니다. 다시 시도해 주세요. 추가 비용은 없습니다.'); }
   localStorage.removeItem(PENDING);
   return blob;
 }
@@ -83,7 +83,7 @@ export async function create(key, file, onProgress = () => {}) {
   form.append('name', 'Maple Run runner');
   let c;
   try { c = await call(key, '/characters', { method: 'POST', body: form }); }
-  catch (e) { if (e.status === 0) e.message = 'The connection dropped while uploading. Check your credit balance before trying again: the request may have gone through.'; throw e; }
+  catch (e) { if (e.status === 0) e.message = '업로드 중 연결이 끊겼습니다. 요청이 이미 처리됐을 수 있으니 다시 시도하기 전에 크레딧 잔액을 확인해 주세요.'; throw e; }
   try { localStorage.setItem(PENDING, JSON.stringify({ id: c.id, at: Date.now() })); } catch { /* storage blocked: still finish this session */ } // a reload resumes instead of paying twice
   return { id: c.id, blob: await finish(key, c.id, onProgress) };
 }
